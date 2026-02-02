@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Feedback Management System - A centralized platform for students to submit feedback and administrators to manage responses efficiently.">
+    <meta name="keywords" content="student feedback, education, feedback management, student portal">
+    <meta name="author" content="DevOps Team">
+    
+    <title>Student Feedback Management System</title>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>Student Feedback System</h1>
+        <p class="subtitle">Empowering students to share their voice, enabling administrators to listen and improve</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="container">
+        <nav class="nav-tabs">
+            <button class="tab-btn active" id="student-tab-btn" onclick="switchView('student')">
+                📝 Submit Feedback
+            </button>
+            <button class="tab-btn" id="admin-tab-btn" onclick="switchView('admin')">
+                👨‍💼 Admin Dashboard
+            </button>
+        </nav>
+
+        <!-- Student View -->
+        <section id="student-view" class="view active">
+            <div class="card">
+                <h2 class="card-title">Submit Your Feedback</h2>
+                
+                <!-- Alert Messages -->
+                <div id="student-alert" class="hidden"></div>
+                
+                <!-- Feedback Form -->
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label for="student-name">Your Name</label>
+                        <input 
+                            type="text" 
+                            id="student-name" 
+                            name="name" 
+                            placeholder="Enter your full name"
+                            required
+                            autocomplete="name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-subject">Subject</label>
+                        <input 
+                            type="text" 
+                            id="feedback-subject" 
+                            name="subject" 
+                            placeholder="e.g., Course Quality, Infrastructure, Faculty"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-message">Your Feedback</label>
+                        <textarea 
+                            id="feedback-message" 
+                            name="feedback" 
+                            placeholder="Share your thoughts, suggestions, or concerns..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-block" id="submit-btn">
+                        Submit Feedback
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin View -->
+        <section id="admin-view" class="view">
+            <div class="card">
+                <h2 class="card-title">Feedback Dashboard</h2>
+                
+                <!-- Alert Messages -->
+                <div id="admin-alert" class="hidden"></div>
+                
+                <!-- Refresh Button -->
+                <button class="btn" id="refresh-btn" onclick="loadFeedback()">
+                    🔄 Refresh Feedback
+                </button>
+
+                <!-- Feedback List -->
+                <div id="feedback-list" class="feedback-list">
+                    <!-- Feedback items will be dynamically inserted here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state hidden">
+                    <div class="empty-state-icon">📭</div>
+                    <p>No feedback submissions yet.</p>
+                    <p style="font-size: 0.875rem; margin-top: 0.5rem;">
+                        Feedback from students will appear here.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 2rem; margin-top: 3rem; color: var(--text-muted);">
+        <p>&copy; 2026 Student Feedback Management System | Built with DevOps Best Practices</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
