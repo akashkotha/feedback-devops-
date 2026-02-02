@@ -1,27 +1,32 @@
 {
-  "name": "student-feedback-backend",
-  "version": "1.0.0",
-  "description": "Backend API for Student Feedback Management System",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
-  },
-  "keywords": [
-    "feedback",
-    "student",
-    "education",
-    "api",
-    "express",
-    "devops"
-  ],
-  "author": "DevOps Team",
-  "license": "MIT",
-  "dependencies": {
-    "express": "^4.18.2",
-    "cors": "^2.8.5"
-  },
-  "engines": {
-    "node": ">=14.0.0"
-  }
+    "name": "student-feedback-backend",
+    "version": "2.0.0",
+    "description": "Backend API for Student Feedback Management System with MongoDB",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js"
+    },
+    "keywords": [
+        "feedback",
+        "student",
+        "education",
+        "api",
+        "express",
+        "mongodb",
+        "mongoose",
+        "devops"
+    ],
+    "author": "DevOps Team",
+    "license": "MIT",
+    "dependencies": {
+        "cors": "^2.8.5",
+        "dotenv": "^16.3.1",
+        "express": "^4.18.2",
+        "mongodb": "^7.0.0",
+        "mongoose": "^8.0.0"
+    },
+    "engines": {
+        "node": ">=14.0.0"
+    }
 }
